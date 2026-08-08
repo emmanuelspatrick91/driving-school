@@ -283,6 +283,79 @@ function LandingPageInner() {
         </StaggerContainer>
       </section>
 
+      {/* Why Choose Us */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 relative">
+        <ScrollReveal>
+          <h2 className="text-2xl sm:text-4xl font-bold text-center mb-2">Why Choose Us</h2>
+          <p className="text-center text-[var(--muted)] mb-12">We make learning to drive safe, fun and affordable</p>
+        </ScrollReveal>
+
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <ScrollReveal variant="fadeLeft">
+            <div className="relative rounded-2xl overflow-hidden h-72 sm:h-96">
+              <img
+                src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&h=400&fit=crop"
+                alt="Modern training vehicle"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              <div className="absolute bottom-4 left-4 text-white">
+                <p className="text-lg font-bold">Modern Dual-Control Vehicles</p>
+                <p className="text-sm text-white/80">Safe and comfortable learning experience</p>
+              </div>
+            </div>
+          </ScrollReveal>
+          <StaggerContainer className="space-y-4" stagger={0.1}>
+            {[
+              { icon: Shield, title: 'Dual-Control Vehicles', desc: 'All our vehicles are fitted with dual controls for your safety during every lesson.' },
+              { icon: Clock, title: 'Flexible Scheduling', desc: 'Book lessons at times that suit you — early mornings, evenings, and weekends available.' },
+              { icon: Award, title: 'High Pass Rate', desc: 'Our students consistently achieve an above-average pass rate on their first attempt.' },
+              { icon: Users, title: 'Patient Instructors', desc: 'Certified, friendly instructors who adapt to your pace and learning style.' },
+            ].map(({ icon: Icon, title, desc }) => (
+              <StaggerChild key={title}>
+                <div className="glass-3d rounded-xl p-4 flex gap-4 items-start group hover:scale-[1.02] transition-transform">
+                  <div className="w-11 h-11 rounded-xl flex-shrink-0 flex items-center justify-center" style={{ background: 'var(--glow)' }}>
+                    <Icon size={20} style={{ color: 'var(--green)' }} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold">{title}</h3>
+                    <p className="text-sm text-[var(--muted)] mt-0.5">{desc}</p>
+                  </div>
+                </div>
+              </StaggerChild>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 relative">
+        <ScrollReveal>
+          <h2 className="text-2xl sm:text-4xl font-bold text-center mb-2">On The Road</h2>
+          <p className="text-center text-[var(--muted)] mb-10">A glimpse of life at {company.name}</p>
+        </ScrollReveal>
+        <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-3" stagger={0.08}>
+          {[
+            { src: 'https://images.unsplash.com/photo-1449965408869-ebd13bc9e5c8?w=400&h=300&fit=crop', alt: 'Student driving' },
+            { src: 'https://images.unsplash.com/photo-1606611013016-969c19ba27a5?w=400&h=300&fit=crop', alt: 'Training vehicle' },
+            { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', alt: 'Road training' },
+            { src: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0571?w=400&h=300&fit=crop', alt: 'Driving lesson' },
+          ].map(({ src, alt }) => (
+            <StaggerChild key={alt}>
+              <motion.div
+                whileHover={{ scale: 1.05, zIndex: 10 }}
+                className="relative rounded-xl overflow-hidden h-40 sm:h-52"
+              >
+                <img src={src} alt={alt} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-opacity flex items-end p-3">
+                  <p className="text-white text-sm font-medium">{alt}</p>
+                </div>
+              </motion.div>
+            </StaggerChild>
+          ))}
+        </StaggerContainer>
+      </section>
+
       {/* Instructors */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 relative">
         <ScrollReveal>
@@ -291,23 +364,30 @@ function LandingPageInner() {
         </ScrollReveal>
 
         <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" stagger={0.15}>
-          {instructors.filter((i) => i.status === 'active').map((inst) => (
+          {instructors.filter((i) => i.status === 'active').map((inst, idx) => (
             <StaggerChild key={inst.id}>
-              <div className="glass-3d rounded-2xl p-6 text-center group">
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ type: 'spring', stiffness: 300 }}
-                  className="w-20 h-20 rounded-full mx-auto flex items-center justify-center text-2xl font-bold"
-                  style={{ background: 'var(--glow)', color: 'var(--green)' }}
-                >
-                  {inst.name.split(' ').map((n) => n[0]).join('')}
-                </motion.div>
-                <h3 className="mt-4 font-bold text-lg">{inst.name}</h3>
-                <p className="text-sm text-[var(--muted)]">{inst.specializations.join(' · ')}</p>
-                <div className="flex items-center justify-center gap-1 mt-3">
-                  <Star size={16} fill="var(--yellow)" style={{ color: 'var(--yellow)' }} />
-                  <span className="font-bold">{inst.rating}</span>
-                  <span className="text-sm text-[var(--muted)]">({inst.totalLessons} lessons)</span>
+              <div className="glass-3d rounded-2xl overflow-hidden group">
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={inst.photo || `https://images.unsplash.com/photo-${idx === 0 ? '1507003211169-0a1dd7228f2d' : '1573497019940-1c28c88b4f3e'}?w=400&h=300&fit=crop&crop=face`}
+                    alt={inst.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-4 text-white">
+                    <h3 className="font-bold text-lg">{inst.name}</h3>
+                    <p className="text-sm text-white/80">{inst.specializations.join(' · ')}</p>
+                  </div>
+                </div>
+                <div className="p-4 flex items-center justify-between">
+                  <div className="flex items-center gap-1">
+                    <Star size={16} fill="var(--yellow)" style={{ color: 'var(--yellow)' }} />
+                    <span className="font-bold">{inst.rating}</span>
+                    <span className="text-sm text-[var(--muted)]">({inst.totalLessons} lessons)</span>
+                  </div>
+                  <span className="text-xs px-2 py-1 rounded-full font-medium" style={{ background: 'var(--glow)', color: 'var(--green)' }}>
+                    Available
+                  </span>
                 </div>
               </div>
             </StaggerChild>

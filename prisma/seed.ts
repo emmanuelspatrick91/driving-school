@@ -6,8 +6,12 @@ import bcrypt from 'bcryptjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dbPath = path.resolve(__dirname, '..', 'dev.db');
-const adapter = new PrismaLibSql({ url: `file:${dbPath}` });
+
+const url = process.env.TURSO_DATABASE_URL;
+const authToken = process.env.TURSO_AUTH_TOKEN;
+const adapter = url && authToken
+  ? new PrismaLibSql({ url, authToken })
+  : new PrismaLibSql({ url: `file:${path.resolve(__dirname, '..', 'dev.db')}` });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {

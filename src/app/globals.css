@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f0f0e8;
+  --foreground: #1a1a1a;
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --card-border: rgba(255, 255, 255, 0.5);
+  --card-border-bottom: rgba(0, 0, 0, 0.06);
+  --card-shadow: rgba(0, 0, 0, 0.08);
+  --card-shadow-deep: rgba(0, 0, 0, 0.12);
+  --card-highlight: rgba(255, 255, 255, 0.8);
+  --glass-blur: 20px;
+  --green: #4a5d23;
+  --green-light: #6b7f3a;
+  --green-dark: #3a4a1c;
+  --yellow: #d4a017;
+  --yellow-light: #e6b422;
+  --red: #c0392b;
+  --red-light: #e74c3c;
+  --muted: #6b7280;
+  --muted-bg: rgba(107, 114, 128, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.55);
+  --input-border: rgba(0, 0, 0, 0.08);
+  --sidebar-bg: rgba(245, 245, 240, 0.75);
+  --overlay: rgba(0, 0, 0, 0.45);
+  --glow: rgba(74, 93, 35, 0.12);
+  --inner-glow: rgba(255, 255, 255, 0.6);
+  --refraction: rgba(255, 255, 255, 0.15);
+}
+
+:root[data-theme="dark"],
+.dark {
+  --background: #0a0d06;
+  --foreground: #e8e8e0;
+  --card-bg: rgba(22, 28, 14, 0.45);
+  --card-border: rgba(74, 93, 35, 0.2);
+  --card-border-bottom: rgba(0, 0, 0, 0.3);
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --card-shadow-deep: rgba(0, 0, 0, 0.6);
+  --card-highlight: rgba(74, 93, 35, 0.15);
+  --green: #6b8f3a;
+  --green-light: #8aad4e;
+  --green-dark: #4a6628;
+  --input-bg: rgba(22, 28, 14, 0.5);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --sidebar-bg: rgba(10, 13, 6, 0.85);
+  --muted: #9ca3af;
+  --muted-bg: rgba(156, 163, 175, 0.08);
+  --overlay: rgba(0, 0, 0, 0.7);
+  --glow: rgba(107, 143, 58, 0.08);
+  --inner-glow: rgba(107, 143, 58, 0.1);
+  --refraction: rgba(255, 255, 255, 0.04);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-green: var(--green);
+  --color-green-light: var(--green-light);
+  --color-green-dark: var(--green-dark);
+  --color-yellow: var(--yellow);
+  --color-yellow-light: var(--yellow-light);
+  --color-red: var(--red);
+  --color-red-light: var(--red-light);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--green) transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+/* ─── Deep 3D Glassmorphism ─── */
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  border: 1px solid var(--card-border);
+  border-bottom-color: var(--card-border-bottom);
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 8px 32px var(--card-shadow),
+    0 2px 8px var(--card-shadow);
+  position: relative;
+}
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--refraction) 0%,
+    transparent 40%,
+    transparent 60%,
+    var(--refraction) 100%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.glass-strong {
+  background: var(--card-bg);
+  backdrop-filter: blur(30px) saturate(1.8);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  border: 1px solid var(--card-border);
+  border-bottom-color: var(--card-border-bottom);
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 -1px 0 0 var(--inner-glow) inset,
+    0 16px 48px var(--card-shadow-deep),
+    0 4px 12px var(--card-shadow),
+    0 0 0 1px var(--refraction);
+  position: relative;
+}
+.glass-strong::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    160deg,
+    var(--card-highlight) 0%,
+    transparent 30%,
+    transparent 70%,
+    var(--refraction) 100%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.glass-3d {
+  background: var(--card-bg);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid var(--card-border);
+  border-bottom: 2px solid var(--card-border-bottom);
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 -1px 0 0 var(--inner-glow) inset,
+    4px 4px 0 0 var(--card-border-bottom),
+    0 12px 40px var(--card-shadow-deep),
+    0 4px 12px var(--card-shadow);
+  transform: perspective(1000px) rotateX(0deg);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+.glass-3d:hover {
+  transform: perspective(1000px) rotateX(1deg) translateY(-4px);
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 -1px 0 0 var(--inner-glow) inset,
+    6px 6px 0 0 var(--card-border-bottom),
+    0 20px 60px var(--card-shadow-deep),
+    0 8px 20px var(--card-shadow),
+    0 0 40px var(--glow);
+}
+.glass-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--card-highlight) 0%,
+    var(--refraction) 25%,
+    transparent 50%,
+    var(--refraction) 75%,
+    var(--card-highlight) 100%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+.glass-3d::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    var(--card-highlight) 0%,
+    transparent 100%
+  );
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.glass-input {
+  background: var(--input-bg);
+  backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid var(--input-border);
+  box-shadow:
+    0 1px 3px var(--card-shadow) inset,
+    0 1px 0 0 var(--card-highlight);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-input:focus {
+  border-color: var(--green);
+  box-shadow:
+    0 1px 3px var(--card-shadow) inset,
+    0 0 0 3px var(--glow),
+    0 0 20px var(--glow);
+}
+
+/* ─── Buttons ─── */
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+    0 4px 16px rgba(74, 93, 35, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.5s;
+}
+.btn-primary:hover::before {
+  left: 100%;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
+    0 8px 24px rgba(74, 93, 35, 0.35),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 0 30px var(--glow);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  color: var(--foreground);
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid var(--card-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 2px 8px var(--card-shadow);
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 8px 24px var(--card-shadow),
+    0 0 20px var(--glow);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--red) 0%, #962d22 100%);
+  color: white;
+  padding: 0.625rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.15) inset,
+    0 4px 16px rgba(192, 57, 43, 0.25);
+}
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.15) inset,
+    0 8px 24px rgba(192, 57, 43, 0.35);
+}
+
+/* ─── Badges ─── */
+
+.badge-green {
+  background: rgba(74, 93, 35, 0.15);
+  color: var(--green);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(74, 93, 35, 0.1);
+  box-shadow: 0 0 8px rgba(74, 93, 35, 0.08);
+}
+.badge-yellow {
+  background: rgba(212, 160, 23, 0.15);
+  color: var(--yellow);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(212, 160, 23, 0.1);
+  box-shadow: 0 0 8px rgba(212, 160, 23, 0.08);
+}
+.badge-red {
+  background: rgba(192, 57, 43, 0.15);
+  color: var(--red);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(192, 57, 43, 0.1);
+  box-shadow: 0 0 8px rgba(192, 57, 43, 0.08);
+}
+
+/* ─── Stat Card ─── */
+
+.stat-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6);
+  border: 1px solid var(--card-border);
+  border-bottom-color: var(--card-border-bottom);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 6px 24px var(--card-shadow),
+    0 2px 6px var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--refraction), transparent, var(--refraction));
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 0 var(--card-highlight) inset,
+    0 12px 36px var(--card-shadow-deep),
+    0 4px 12px var(--card-shadow),
+    0 0 24px var(--glow);
+}
+
+/* ─── Floating Orbs Background ─── */
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+.orb-green {
+  background: var(--green);
+}
+.orb-yellow {
+  background: var(--yellow);
+}
+.orb-red {
+  background: var(--red);
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.1); }
+  50% { transform: translate(-20px, 30px) scale(0.95); }
+  75% { transform: translate(10px, 10px) scale(1.05); }
+}
+
+/* ─── Animations ─── */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--glow); }
+  50% { box-shadow: 0 0 40px var(--glow), 0 0 60px var(--glow); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--green) 0%, var(--yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

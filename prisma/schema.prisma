@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ─── Auth ───
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  password      String
+  role          String    @default("admin")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+}
+
+// ─── Company ───
+
+model CompanySettings {
+  id              String  @id @default("default")
+  name            String  @default("DriveRight Academy")
+  logo            String  @default("")
+  address         String  @default("")
+  phone           String  @default("")
+  email           String  @default("")
+  website         String  @default("")
+  description     String  @default("")
+  primaryColor    String  @default("#4a5d23")
+  facebook        String  @default("")
+  instagram       String  @default("")
+  twitter         String  @default("")
+  tiktok          String  @default("")
+  yocoPublicKey   String  @default("")
+  yocoSecretKey   String  @default("")
+  wabaApiUrl      String  @default("https://graph.facebook.com/v18.0")
+  wabaApiToken    String  @default("")
+  wabaPhoneNumberId String @default("")
+}
+
+// ─── Core ───
+
+model Vehicle {
+  id            String    @id @default(cuid())
+  name          String
+  type          String
+  transmission  String
+  image         String    @default("")
+  plateNumber   String
+  status        String    @default("available")
+  nextService   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  bookings      Booking[]
+}
+
+model LessonPackage {
+  id            String    @id @default(cuid())
+  name          String
+  description   String
+  price         Float
+  lessons       Int
+  duration      Int
+  image         String    @default("")
+  vehicleType   String
+  transmission  String
+  features      String    @default("[]")
+  popular       Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  bookings      Booking[]
+}
+
+model Instructor {
+  id              String    @id @default(cuid())
+  name            String
+  photo           String    @default("")
+  phone           String
+  email           String
+  licenseNumber   String
+  specializations String    @default("[]")
+  rating          Float     @default(0)
+  totalLessons    Int       @default(0)
+  availability    String    @default("{}")
+  assignedVehicles String   @default("[]")
+  status          String    @default("active")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  bookings        Booking[]
+}
+
+model Student {
+  id                  String    @id @default(cuid())
+  name                String
+  phone               String
+  email               String
+  idNumber            String
+  learnerPermitNumber String?
+  learnerPermitExpiry String?
+  medicalCertExpiry   String?
+  photo               String?
+  completedLessons    Int       @default(0)
+  totalLessons        Int       @default(0)
+  status              String    @default("active")
+  notes               String    @default("")
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  bookings            Booking[]
+}
+
+model Booking {
+  id            String    @id @default(cuid())
+  studentId     String?
+  student       Student?  @relation(fields: [studentId], references: [id])
+  studentName   String
+  studentPhone  String
+  studentEmail  String
+  packageId     String
+  package       LessonPackage @relation(fields: [packageId], references: [id])
+  instructorId  String?
+  instructor    Instructor? @relation(fields: [instructorId], references: [id])
+  vehicleId     String?
+  vehicle       Vehicle?  @relation(fields: [vehicleId], references: [id])
+  date          String
+  time          String
+  duration      Int
+  status        String    @default("pending")
+  paymentStatus String    @default("pending")
+  paymentId     String?
+  amount        Float
+  notes         String?
+  referralCode  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  payments      Payment[]
+  referral      Referral?
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  bookingId   String
+  booking     Booking  @relation(fields: [bookingId], references: [id])
+  studentName String
+  amount      Float
+  method      String
+  status      String   @default("pending")
+  reference   String
+  yocoId      String?
+  createdAt   DateTime @default(now())
+}
+
+// ─── Referral Program ───
+
+model ReferralAgent {
+  id              String     @id @default(cuid())
+  name            String
+  phone           String
+  email           String
+  code            String     @unique
+  commissionRate  Float      @default(10)
+  totalReferrals  Int        @default(0)
+  totalEarnings   Float      @default(0)
+  pendingPayout   Float      @default(0)
+  paidOut         Float      @default(0)
+  status          String     @default("active")
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  referrals       Referral[]
+}
+
+model Referral {
+  id          String        @id @default(cuid())
+  agentId     String
+  agent       ReferralAgent @relation(fields: [agentId], references: [id])
+  bookingId   String        @unique
+  booking     Booking       @relation(fields: [bookingId], references: [id])
+  studentName String
+  packageName String
+  amount      Float
+  commission  Float
+  status      String        @default("pending")
+  createdAt   DateTime      @default(now())
+}
+
+model WABAMessage {
+  id        String   @id @default(cuid())
+  to        String
+  type      String
+  content   String
+  status    String   @default("sent")
+  sentAt    DateTime @default(now())
+}

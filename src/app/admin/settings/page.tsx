@@ -139,7 +139,7 @@ export default function SettingsPage() {
               <input type="url" value={(form as Record<string, unknown>).heroImage as string || ''} onChange={(e) => setForm({ ...form, heroImage: e.target.value } as CompanySettings)}
                 className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--green)]"
                 placeholder="https://example.com/hero.jpg" />
-              {(form as Record<string, unknown>).heroImage && (
+              {((form as Record<string, unknown>).heroImage as string) && (
                 <div className="mt-2">
                   <img src={(form as Record<string, unknown>).heroImage as string} alt="Hero preview" className="h-24 rounded-xl object-cover" />
                 </div>
@@ -157,7 +157,7 @@ export default function SettingsPage() {
                   <input type="url" value={(form as Record<string, unknown>)[key] as string || ''} onChange={(e) => setForm({ ...form, [key]: e.target.value } as CompanySettings)}
                     className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--green)]"
                     placeholder="https://example.com/image.jpg" />
-                  {(form as Record<string, unknown>)[key] && (
+                  {((form as Record<string, unknown>)[key] as string) && (
                     <div className="mt-2">
                       <img src={(form as Record<string, unknown>)[key] as string} alt={`${label} preview`} className="h-20 rounded-xl object-cover" />
                     </div>

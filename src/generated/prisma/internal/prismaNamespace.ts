@@ -1393,7 +1393,12 @@ export const CompanySettingsScalarFieldEnum = {
   yocoSecretKey: 'yocoSecretKey',
   wabaApiUrl: 'wabaApiUrl',
   wabaApiToken: 'wabaApiToken',
-  wabaPhoneNumberId: 'wabaPhoneNumberId'
+  wabaPhoneNumberId: 'wabaPhoneNumberId',
+  heroImage: 'heroImage',
+  galleryImage1: 'galleryImage1',
+  galleryImage2: 'galleryImage2',
+  galleryImage3: 'galleryImage3',
+  galleryImage4: 'galleryImage4'
 } as const
 
 export type CompanySettingsScalarFieldEnum = (typeof CompanySettingsScalarFieldEnum)[keyof typeof CompanySettingsScalarFieldEnum]

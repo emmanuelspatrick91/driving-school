@@ -43,6 +43,11 @@ export type CompanySettingsMinAggregateOutputType = {
   wabaApiUrl: string | null
   wabaApiToken: string | null
   wabaPhoneNumberId: string | null
+  heroImage: string | null
+  galleryImage1: string | null
+  galleryImage2: string | null
+  galleryImage3: string | null
+  galleryImage4: string | null
 }
 
 export type CompanySettingsMaxAggregateOutputType = {
@@ -64,6 +69,11 @@ export type CompanySettingsMaxAggregateOutputType = {
   wabaApiUrl: string | null
   wabaApiToken: string | null
   wabaPhoneNumberId: string | null
+  heroImage: string | null
+  galleryImage1: string | null
+  galleryImage2: string | null
+  galleryImage3: string | null
+  galleryImage4: string | null
 }
 
 export type CompanySettingsCountAggregateOutputType = {
@@ -85,6 +95,11 @@ export type CompanySettingsCountAggregateOutputType = {
   wabaApiUrl: number
   wabaApiToken: number
   wabaPhoneNumberId: number
+  heroImage: number
+  galleryImage1: number
+  galleryImage2: number
+  galleryImage3: number
+  galleryImage4: number
   _all: number
 }
 
@@ -108,6 +123,11 @@ export type CompanySettingsMinAggregateInputType = {
   wabaApiUrl?: true
   wabaApiToken?: true
   wabaPhoneNumberId?: true
+  heroImage?: true
+  galleryImage1?: true
+  galleryImage2?: true
+  galleryImage3?: true
+  galleryImage4?: true
 }
 
 export type CompanySettingsMaxAggregateInputType = {
@@ -129,6 +149,11 @@ export type CompanySettingsMaxAggregateInputType = {
   wabaApiUrl?: true
   wabaApiToken?: true
   wabaPhoneNumberId?: true
+  heroImage?: true
+  galleryImage1?: true
+  galleryImage2?: true
+  galleryImage3?: true
+  galleryImage4?: true
 }
 
 export type CompanySettingsCountAggregateInputType = {
@@ -150,6 +175,11 @@ export type CompanySettingsCountAggregateInputType = {
   wabaApiUrl?: true
   wabaApiToken?: true
   wabaPhoneNumberId?: true
+  heroImage?: true
+  galleryImage1?: true
+  galleryImage2?: true
+  galleryImage3?: true
+  galleryImage4?: true
   _all?: true
 }
 
@@ -244,6 +274,11 @@ export type CompanySettingsGroupByOutputType = {
   wabaApiUrl: string
   wabaApiToken: string
   wabaPhoneNumberId: string
+  heroImage: string
+  galleryImage1: string
+  galleryImage2: string
+  galleryImage3: string
+  galleryImage4: string
   _count: CompanySettingsCountAggregateOutputType | null
   _min: CompanySettingsMinAggregateOutputType | null
   _max: CompanySettingsMaxAggregateOutputType | null
@@ -286,6 +321,11 @@ export type CompanySettingsWhereInput = {
   wabaApiUrl?: Prisma.StringFilter<"CompanySettings"> | string
   wabaApiToken?: Prisma.StringFilter<"CompanySettings"> | string
   wabaPhoneNumberId?: Prisma.StringFilter<"CompanySettings"> | string
+  heroImage?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage1?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage2?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage3?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage4?: Prisma.StringFilter<"CompanySettings"> | string
 }
 
 export type CompanySettingsOrderByWithRelationInput = {
@@ -307,6 +347,11 @@ export type CompanySettingsOrderByWithRelationInput = {
   wabaApiUrl?: Prisma.SortOrder
   wabaApiToken?: Prisma.SortOrder
   wabaPhoneNumberId?: Prisma.SortOrder
+  heroImage?: Prisma.SortOrder
+  galleryImage1?: Prisma.SortOrder
+  galleryImage2?: Prisma.SortOrder
+  galleryImage3?: Prisma.SortOrder
+  galleryImage4?: Prisma.SortOrder
 }
 
 export type CompanySettingsWhereUniqueInput = Prisma.AtLeast<{
@@ -331,6 +376,11 @@ export type CompanySettingsWhereUniqueInput = Prisma.AtLeast<{
   wabaApiUrl?: Prisma.StringFilter<"CompanySettings"> | string
   wabaApiToken?: Prisma.StringFilter<"CompanySettings"> | string
   wabaPhoneNumberId?: Prisma.StringFilter<"CompanySettings"> | string
+  heroImage?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage1?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage2?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage3?: Prisma.StringFilter<"CompanySettings"> | string
+  galleryImage4?: Prisma.StringFilter<"CompanySettings"> | string
 }, "id">
 
 export type CompanySettingsOrderByWithAggregationInput = {
@@ -352,6 +402,11 @@ export type CompanySettingsOrderByWithAggregationInput = {
   wabaApiUrl?: Prisma.SortOrder
   wabaApiToken?: Prisma.SortOrder
   wabaPhoneNumberId?: Prisma.SortOrder
+  heroImage?: Prisma.SortOrder
+  galleryImage1?: Prisma.SortOrder
+  galleryImage2?: Prisma.SortOrder
+  galleryImage3?: Prisma.SortOrder
+  galleryImage4?: Prisma.SortOrder
   _count?: Prisma.CompanySettingsCountOrderByAggregateInput
   _max?: Prisma.CompanySettingsMaxOrderByAggregateInput
   _min?: Prisma.CompanySettingsMinOrderByAggregateInput
@@ -379,6 +434,11 @@ export type CompanySettingsScalarWhereWithAggregatesInput = {
   wabaApiUrl?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
   wabaApiToken?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
   wabaPhoneNumberId?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
+  heroImage?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
+  galleryImage1?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
+  galleryImage2?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
+  galleryImage3?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
+  galleryImage4?: Prisma.StringWithAggregatesFilter<"CompanySettings"> | string
 }
 
 export type CompanySettingsCreateInput = {
@@ -400,6 +460,11 @@ export type CompanySettingsCreateInput = {
   wabaApiUrl?: string
   wabaApiToken?: string
   wabaPhoneNumberId?: string
+  heroImage?: string
+  galleryImage1?: string
+  galleryImage2?: string
+  galleryImage3?: string
+  galleryImage4?: string
 }
 
 export type CompanySettingsUncheckedCreateInput = {
@@ -421,6 +486,11 @@ export type CompanySettingsUncheckedCreateInput = {
   wabaApiUrl?: string
   wabaApiToken?: string
   wabaPhoneNumberId?: string
+  heroImage?: string
+  galleryImage1?: string
+  galleryImage2?: string
+  galleryImage3?: string
+  galleryImage4?: string
 }
 
 export type CompanySettingsUpdateInput = {
@@ -442,6 +512,11 @@ export type CompanySettingsUpdateInput = {
   wabaApiUrl?: Prisma.StringFieldUpdateOperationsInput | string
   wabaApiToken?: Prisma.StringFieldUpdateOperationsInput | string
   wabaPhoneNumberId?: Prisma.StringFieldUpdateOperationsInput | string
+  heroImage?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage1?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage2?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage3?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage4?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CompanySettingsUncheckedUpdateInput = {
@@ -463,6 +538,11 @@ export type CompanySettingsUncheckedUpdateInput = {
   wabaApiUrl?: Prisma.StringFieldUpdateOperationsInput | string
   wabaApiToken?: Prisma.StringFieldUpdateOperationsInput | string
   wabaPhoneNumberId?: Prisma.StringFieldUpdateOperationsInput | string
+  heroImage?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage1?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage2?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage3?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage4?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CompanySettingsCreateManyInput = {
@@ -484,6 +564,11 @@ export type CompanySettingsCreateManyInput = {
   wabaApiUrl?: string
   wabaApiToken?: string
   wabaPhoneNumberId?: string
+  heroImage?: string
+  galleryImage1?: string
+  galleryImage2?: string
+  galleryImage3?: string
+  galleryImage4?: string
 }
 
 export type CompanySettingsUpdateManyMutationInput = {
@@ -505,6 +590,11 @@ export type CompanySettingsUpdateManyMutationInput = {
   wabaApiUrl?: Prisma.StringFieldUpdateOperationsInput | string
   wabaApiToken?: Prisma.StringFieldUpdateOperationsInput | string
   wabaPhoneNumberId?: Prisma.StringFieldUpdateOperationsInput | string
+  heroImage?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage1?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage2?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage3?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage4?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CompanySettingsUncheckedUpdateManyInput = {
@@ -526,6 +616,11 @@ export type CompanySettingsUncheckedUpdateManyInput = {
   wabaApiUrl?: Prisma.StringFieldUpdateOperationsInput | string
   wabaApiToken?: Prisma.StringFieldUpdateOperationsInput | string
   wabaPhoneNumberId?: Prisma.StringFieldUpdateOperationsInput | string
+  heroImage?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage1?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage2?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage3?: Prisma.StringFieldUpdateOperationsInput | string
+  galleryImage4?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CompanySettingsCountOrderByAggregateInput = {
@@ -547,6 +642,11 @@ export type CompanySettingsCountOrderByAggregateInput = {
   wabaApiUrl?: Prisma.SortOrder
   wabaApiToken?: Prisma.SortOrder
   wabaPhoneNumberId?: Prisma.SortOrder
+  heroImage?: Prisma.SortOrder
+  galleryImage1?: Prisma.SortOrder
+  galleryImage2?: Prisma.SortOrder
+  galleryImage3?: Prisma.SortOrder
+  galleryImage4?: Prisma.SortOrder
 }
 
 export type CompanySettingsMaxOrderByAggregateInput = {
@@ -568,6 +668,11 @@ export type CompanySettingsMaxOrderByAggregateInput = {
   wabaApiUrl?: Prisma.SortOrder
   wabaApiToken?: Prisma.SortOrder
   wabaPhoneNumberId?: Prisma.SortOrder
+  heroImage?: Prisma.SortOrder
+  galleryImage1?: Prisma.SortOrder
+  galleryImage2?: Prisma.SortOrder
+  galleryImage3?: Prisma.SortOrder
+  galleryImage4?: Prisma.SortOrder
 }
 
 export type CompanySettingsMinOrderByAggregateInput = {
@@ -589,6 +694,11 @@ export type CompanySettingsMinOrderByAggregateInput = {
   wabaApiUrl?: Prisma.SortOrder
   wabaApiToken?: Prisma.SortOrder
   wabaPhoneNumberId?: Prisma.SortOrder
+  heroImage?: Prisma.SortOrder
+  galleryImage1?: Prisma.SortOrder
+  galleryImage2?: Prisma.SortOrder
+  galleryImage3?: Prisma.SortOrder
+  galleryImage4?: Prisma.SortOrder
 }
 
 
@@ -612,6 +722,11 @@ export type CompanySettingsSelect<ExtArgs extends runtime.Types.Extensions.Inter
   wabaApiUrl?: boolean
   wabaApiToken?: boolean
   wabaPhoneNumberId?: boolean
+  heroImage?: boolean
+  galleryImage1?: boolean
+  galleryImage2?: boolean
+  galleryImage3?: boolean
+  galleryImage4?: boolean
 }, ExtArgs["result"]["companySettings"]>
 
 export type CompanySettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -633,6 +748,11 @@ export type CompanySettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   wabaApiUrl?: boolean
   wabaApiToken?: boolean
   wabaPhoneNumberId?: boolean
+  heroImage?: boolean
+  galleryImage1?: boolean
+  galleryImage2?: boolean
+  galleryImage3?: boolean
+  galleryImage4?: boolean
 }, ExtArgs["result"]["companySettings"]>
 
 export type CompanySettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -654,6 +774,11 @@ export type CompanySettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   wabaApiUrl?: boolean
   wabaApiToken?: boolean
   wabaPhoneNumberId?: boolean
+  heroImage?: boolean
+  galleryImage1?: boolean
+  galleryImage2?: boolean
+  galleryImage3?: boolean
+  galleryImage4?: boolean
 }, ExtArgs["result"]["companySettings"]>
 
 export type CompanySettingsSelectScalar = {
@@ -675,9 +800,14 @@ export type CompanySettingsSelectScalar = {
   wabaApiUrl?: boolean
   wabaApiToken?: boolean
   wabaPhoneNumberId?: boolean
+  heroImage?: boolean
+  galleryImage1?: boolean
+  galleryImage2?: boolean
+  galleryImage3?: boolean
+  galleryImage4?: boolean
 }
 
-export type CompanySettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "logo" | "address" | "phone" | "email" | "website" | "description" | "primaryColor" | "facebook" | "instagram" | "twitter" | "tiktok" | "yocoPublicKey" | "yocoSecretKey" | "wabaApiUrl" | "wabaApiToken" | "wabaPhoneNumberId", ExtArgs["result"]["companySettings"]>
+export type CompanySettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "logo" | "address" | "phone" | "email" | "website" | "description" | "primaryColor" | "facebook" | "instagram" | "twitter" | "tiktok" | "yocoPublicKey" | "yocoSecretKey" | "wabaApiUrl" | "wabaApiToken" | "wabaPhoneNumberId" | "heroImage" | "galleryImage1" | "galleryImage2" | "galleryImage3" | "galleryImage4", ExtArgs["result"]["companySettings"]>
 
 export type $CompanySettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CompanySettings"
@@ -701,6 +831,11 @@ export type $CompanySettingsPayload<ExtArgs extends runtime.Types.Extensions.Int
     wabaApiUrl: string
     wabaApiToken: string
     wabaPhoneNumberId: string
+    heroImage: string
+    galleryImage1: string
+    galleryImage2: string
+    galleryImage3: string
+    galleryImage4: string
   }, ExtArgs["result"]["companySettings"]>
   composites: {}
 }
@@ -1142,6 +1277,11 @@ export interface CompanySettingsFieldRefs {
   readonly wabaApiUrl: Prisma.FieldRef<"CompanySettings", 'String'>
   readonly wabaApiToken: Prisma.FieldRef<"CompanySettings", 'String'>
   readonly wabaPhoneNumberId: Prisma.FieldRef<"CompanySettings", 'String'>
+  readonly heroImage: Prisma.FieldRef<"CompanySettings", 'String'>
+  readonly galleryImage1: Prisma.FieldRef<"CompanySettings", 'String'>
+  readonly galleryImage2: Prisma.FieldRef<"CompanySettings", 'String'>
+  readonly galleryImage3: Prisma.FieldRef<"CompanySettings", 'String'>
+  readonly galleryImage4: Prisma.FieldRef<"CompanySettings", 'String'>
 }
     
 

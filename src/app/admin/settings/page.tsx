@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { apiFetch, apiPut } from '@/lib/api';
 import {
   Building, Globe, Phone, Mail, MapPin, Palette, CreditCard, MessageSquare,
-  Save, Link2, Hash, Upload, CheckCircle,
+  Save, Link2, Hash, Upload, CheckCircle, Image,
 } from 'lucide-react';
 
 interface CompanySettings {
@@ -31,7 +31,7 @@ export default function SettingsPage() {
     socialMedia: {},
   });
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<'company' | 'yoco' | 'waba' | 'social'>('company');
+  const [tab, setTab] = useState<'company' | 'images' | 'yoco' | 'waba' | 'social'>('company');
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
@@ -52,6 +52,7 @@ export default function SettingsPage() {
 
   const tabs = [
     { key: 'company' as const, label: 'Company', icon: Building },
+    { key: 'images' as const, label: 'Images', icon: Image },
     { key: 'yoco' as const, label: 'Yoco Payment', icon: CreditCard },
     { key: 'waba' as const, label: 'WhatsApp API', icon: MessageSquare },
     { key: 'social' as const, label: 'Social Media', icon: Globe },
@@ -123,6 +124,46 @@ export default function SettingsPage() {
               <label className="text-sm font-medium mb-1 block flex items-center gap-1"><Globe size={14} /> Website</label>
               <input type="text" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })}
                 className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none" />
+            </div>
+          </div>
+        )}
+
+        {tab === 'images' && (
+          <div className="space-y-5">
+            <h2 className="font-bold text-lg flex items-center gap-2"><Image size={20} /> Landing Page Images</h2>
+            <p className="text-sm text-[var(--muted)]">
+              Customize the hero banner and gallery images on your landing page. Paste image URLs below.
+            </p>
+            <div>
+              <label className="text-sm font-medium mb-1 block">Hero Background Image</label>
+              <input type="url" value={(form as Record<string, unknown>).heroImage as string || ''} onChange={(e) => setForm({ ...form, heroImage: e.target.value } as CompanySettings)}
+                className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--green)]"
+                placeholder="https://example.com/hero.jpg" />
+              {(form as Record<string, unknown>).heroImage && (
+                <div className="mt-2">
+                  <img src={(form as Record<string, unknown>).heroImage as string} alt="Hero preview" className="h-24 rounded-xl object-cover" />
+                </div>
+              )}
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {[
+                { key: 'galleryImage1', label: 'Gallery Image 1' },
+                { key: 'galleryImage2', label: 'Gallery Image 2' },
+                { key: 'galleryImage3', label: 'Gallery Image 3' },
+                { key: 'galleryImage4', label: 'Gallery Image 4' },
+              ].map(({ key, label }) => (
+                <div key={key}>
+                  <label className="text-sm font-medium mb-1 block">{label}</label>
+                  <input type="url" value={(form as Record<string, unknown>)[key] as string || ''} onChange={(e) => setForm({ ...form, [key]: e.target.value } as CompanySettings)}
+                    className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--green)]"
+                    placeholder="https://example.com/image.jpg" />
+                  {(form as Record<string, unknown>)[key] && (
+                    <div className="mt-2">
+                      <img src={(form as Record<string, unknown>)[key] as string} alt={`${label} preview`} className="h-20 rounded-xl object-cover" />
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         )}

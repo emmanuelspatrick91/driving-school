@@ -12,7 +12,7 @@ export default function InstructorsPage() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Instructor | null>(null);
   const [form, setForm] = useState({
-    name: '', phone: '', email: '', licenseNumber: '', specializations: '',
+    name: '', phone: '', email: '', licenseNumber: '', specializations: '', photo: '',
   });
 
   const fetchInstructors = async () => {
@@ -31,7 +31,7 @@ export default function InstructorsPage() {
 
   const openNew = () => {
     setEditing(null);
-    setForm({ name: '', phone: '', email: '', licenseNumber: '', specializations: '' });
+    setForm({ name: '', phone: '', email: '', licenseNumber: '', specializations: '', photo: '' });
     setShowForm(true);
   };
 
@@ -39,7 +39,7 @@ export default function InstructorsPage() {
     setEditing(i);
     setForm({
       name: i.name, phone: i.phone, email: i.email,
-      licenseNumber: i.licenseNumber, specializations: i.specializations.join(', '),
+      licenseNumber: i.licenseNumber, specializations: i.specializations.join(', '), photo: i.photo || '',
     });
     setShowForm(true);
   };
@@ -48,7 +48,7 @@ export default function InstructorsPage() {
     e.preventDefault();
     const data = {
       name: form.name, phone: form.phone, email: form.email,
-      licenseNumber: form.licenseNumber,
+      licenseNumber: form.licenseNumber, photo: form.photo,
       specializations: form.specializations.split(',').map((s) => s.trim()).filter(Boolean),
     };
     if (editing) {
@@ -57,7 +57,6 @@ export default function InstructorsPage() {
       await apiPost('/api/instructors', {
         id: `i${Date.now()}`,
         ...data,
-        photo: '',
         rating: 0,
         totalLessons: 0,
         availability: {},
@@ -133,11 +132,24 @@ export default function InstructorsPage() {
               ].map(({ label, key, type }) => (
                 <div key={key}>
                   <label className="text-sm font-medium mb-1 block">{label}</label>
-                  <input type={type} required value={form[key as keyof typeof form]}
+                  <input type={type} required value={form[key as keyof typeof form] as string}
                     onChange={(e) => setForm({ ...form, [key]: e.target.value })}
                     className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--green)]" />
                 </div>
               ))}
+              <div>
+                <label className="text-sm font-medium mb-1 block">Photo URL</label>
+                <input type="url" value={form.photo}
+                  onChange={(e) => setForm({ ...form, photo: e.target.value })}
+                  className="w-full glass-input rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[var(--green)]"
+                  placeholder="https://example.com/photo.jpg" />
+                {form.photo && (
+                  <div className="mt-2 flex items-center gap-3">
+                    <img src={form.photo} alt="Photo preview" className="h-14 w-14 rounded-full object-cover" />
+                    <span className="text-xs text-[var(--muted)]">Preview</span>
+                  </div>
+                )}
+              </div>
               <div className="flex gap-3">
                 <button type="submit" className="btn-primary flex-1">{editing ? 'Save' : 'Add Instructor'}</button>
                 {editing && (

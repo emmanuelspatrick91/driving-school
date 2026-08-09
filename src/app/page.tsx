@@ -13,7 +13,7 @@ import {
 interface Package { id: string; name: string; description: string; price: number; lessons: number; duration: number; image: string; vehicleType: string; transmission: string; features: string[]; popular: boolean; }
 interface Instructor { id: string; name: string; photo: string; phone: string; email: string; specializations: string[]; rating: number; totalLessons: number; status: string; }
 interface Agent { id: string; name: string; code: string; status: string; }
-interface Company { name: string; logo: string; address: string; phone: string; email: string; website: string; description: string; facebook: string; instagram: string; twitter: string; tiktok: string; }
+interface Company { name: string; logo: string; address: string; phone: string; email: string; website: string; description: string; facebook: string; instagram: string; twitter: string; tiktok: string; heroImage?: string; galleryImage1?: string; galleryImage2?: string; galleryImage3?: string; galleryImage4?: string; }
 
 export default function LandingPage() {
   return (
@@ -114,7 +114,7 @@ function LandingPageInner() {
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
           style={{
-            backgroundImage: 'url(https://images.unsplash.com/photo-1449965408869-ebd13bc9e5c8?w=1400&h=600&fit=crop)',
+            backgroundImage: `url(${company.heroImage || 'https://images.unsplash.com/photo-1449965408869-ebd13bc9e5c8?w=1400&h=600&fit=crop'})`,
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-[var(--background)]" />
@@ -336,10 +336,10 @@ function LandingPageInner() {
         </ScrollReveal>
         <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-3" stagger={0.08}>
           {[
-            { src: 'https://images.unsplash.com/photo-1449965408869-ebd13bc9e5c8?w=400&h=300&fit=crop', alt: 'Student driving' },
-            { src: 'https://images.unsplash.com/photo-1606611013016-969c19ba27a5?w=400&h=300&fit=crop', alt: 'Training vehicle' },
-            { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', alt: 'Road training' },
-            { src: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0571?w=400&h=300&fit=crop', alt: 'Driving lesson' },
+            { src: company.galleryImage1 || 'https://images.unsplash.com/photo-1449965408869-ebd13bc9e5c8?w=400&h=300&fit=crop', alt: 'Student driving' },
+            { src: company.galleryImage2 || 'https://images.unsplash.com/photo-1606611013016-969c19ba27a5?w=400&h=300&fit=crop', alt: 'Training vehicle' },
+            { src: company.galleryImage3 || 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop', alt: 'Road training' },
+            { src: company.galleryImage4 || 'https://images.unsplash.com/photo-1549317661-bd32c8ce0571?w=400&h=300&fit=crop', alt: 'Driving lesson' },
           ].map(({ src, alt }) => (
             <StaggerChild key={alt}>
               <motion.div
@@ -472,7 +472,7 @@ function LandingPageInner() {
       <footer className="border-t border-[var(--card-border)] py-8 mt-8 relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[var(--muted)]">
           <span>&copy; {new Date().getFullYear()} {company.name}. All rights reserved.</span>
-          <span>Powered by DriveRight Platform</span>
+          <span>Powered by Vibrant Innovations</span>
         </div>
       </footer>
 

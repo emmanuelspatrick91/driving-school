@@ -47,6 +47,11 @@ model CompanySettings {
   wabaApiUrl      String  @default("https://graph.facebook.com/v18.0")
   wabaApiToken    String  @default("")
   wabaPhoneNumberId String @default("")
+  heroImage         String  @default("")
+  galleryImage1     String  @default("")
+  galleryImage2     String  @default("")
+  galleryImage3     String  @default("")
+  galleryImage4     String  @default("")
 }
 
 // ─── Core ───
